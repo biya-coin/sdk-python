@@ -12,7 +12,7 @@ from google.protobuf.internal import builder as _builder
 _sym_db = _symbol_database.Default()
 
 
-from pyinjective.proto.gogoproto import gogo_pb2 as gogoproto_dot_gogo__pb2
+from gogoproto import gogo_pb2 as gogoproto_dot_gogo__pb2
 
 
 DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n$injective/types/v1beta1/tx_ext.proto\x12\x17injective.types.v1beta1\x1a\x14gogoproto/gogo.proto\"\x88\x01\n\x16\x45xtensionOptionsWeb3Tx\x12*\n\x10typedDataChainID\x18\x01 \x01(\x04R\x10typedDataChainID\x12\x1a\n\x08\x66\x65\x65Payer\x18\x02 \x01(\tR\x08\x66\x65\x65Payer\x12 \n\x0b\x66\x65\x65PayerSig\x18\x03 \x01(\x0cR\x0b\x66\x65\x65PayerSig:\x04\x88\xa0\x1f\x00\x42\xe6\x01\n\x1b\x63om.injective.types.v1beta1B\nTxExtProtoP\x01Z=github.com/InjectiveLabs/injective-core/injective-chain/types\xa2\x02\x03ITX\xaa\x02\x17Injective.Types.V1beta1\xca\x02\x17Injective\\Types\\V1beta1\xe2\x02#Injective\\Types\\V1beta1\\GPBMetadata\xea\x02\x19Injective::Types::V1beta1b\x06proto3')

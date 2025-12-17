@@ -12,7 +12,7 @@ from google.protobuf.internal import builder as _builder
 _sym_db = _symbol_database.Default()
 
 
-from pyinjective.proto.cosmos.app.v1alpha1 import module_pb2 as cosmos_dot_app_dot_v1alpha1_dot_module__pb2
+from cosmos.app.v1alpha1 import module_pb2 as cosmos_dot_app_dot_v1alpha1_dot_module__pb2
 
 
 DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n%cosmos/staking/module/v1/module.proto\x12\x18\x63osmos.staking.module.v1\x1a cosmos/app/v1alpha1/module.proto\"\xe7\x01\n\x06Module\x12\x1f\n\x0bhooks_order\x18\x01 \x03(\tR\nhooksOrder\x12\x1c\n\tauthority\x18\x02 \x01(\tR\tauthority\x12\x36\n\x17\x62\x65\x63h32_prefix_validator\x18\x03 \x01(\tR\x15\x62\x65\x63h32PrefixValidator\x12\x36\n\x17\x62\x65\x63h32_prefix_consensus\x18\x04 \x01(\tR\x15\x62\x65\x63h32PrefixConsensus:.\xba\xc0\x96\xda\x01(\n&github.com/cosmos/cosmos-sdk/x/stakingB\xae\x01\n\x1c\x63om.cosmos.staking.module.v1B\x0bModuleProtoP\x01\xa2\x02\x03\x43SM\xaa\x02\x18\x43osmos.Staking.Module.V1\xca\x02\x18\x43osmos\\Staking\\Module\\V1\xe2\x02$Cosmos\\Staking\\Module\\V1\\GPBMetadata\xea\x02\x1b\x43osmos::Staking::Module::V1b\x06proto3')

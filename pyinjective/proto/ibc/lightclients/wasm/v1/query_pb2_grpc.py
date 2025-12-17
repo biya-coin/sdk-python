@@ -2,7 +2,7 @@
 """Client and server classes corresponding to protobuf-defined services."""
 import grpc
 
-from pyinjective.proto.ibc.lightclients.wasm.v1 import query_pb2 as ibc_dot_lightclients_dot_wasm_dot_v1_dot_query__pb2
+from ibc.lightclients.wasm.v1 import query_pb2 as ibc_dot_lightclients_dot_wasm_dot_v1_dot_query__pb2
 
 
 class QueryStub(object):

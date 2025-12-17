@@ -2,7 +2,8 @@
 """Client and server classes corresponding to protobuf-defined services."""
 import grpc
 
-from pyinjective.proto.injective.exchange.v2 import query_pb2 as injective_dot_exchange_dot_v2_dot_query__pb2
+from injective.exchange.v2 import query_pb2 as injective_dot_exchange_dot_v2_dot_query__pb2
+from injective.exchange.v2 import spot_leverage_pb2 as injective_dot_exchange_dot_v2_dot_spot__leverage__pb2
 
 
 class QueryStub(object):
@@ -65,15 +66,15 @@ class QueryStub(object):
                 request_serializer=injective_dot_exchange_dot_v2_dot_query__pb2.QueryAggregateMarketVolumesRequest.SerializeToString,
                 response_deserializer=injective_dot_exchange_dot_v2_dot_query__pb2.QueryAggregateMarketVolumesResponse.FromString,
                 _registered_method=True)
-        self.AuctionExchangeTransferDenomDecimal = channel.unary_unary(
-                '/injective.exchange.v2.Query/AuctionExchangeTransferDenomDecimal',
-                request_serializer=injective_dot_exchange_dot_v2_dot_query__pb2.QueryAuctionExchangeTransferDenomDecimalRequest.SerializeToString,
-                response_deserializer=injective_dot_exchange_dot_v2_dot_query__pb2.QueryAuctionExchangeTransferDenomDecimalResponse.FromString,
+        self.DenomDecimal = channel.unary_unary(
+                '/injective.exchange.v2.Query/DenomDecimal',
+                request_serializer=injective_dot_exchange_dot_v2_dot_query__pb2.QueryDenomDecimalRequest.SerializeToString,
+                response_deserializer=injective_dot_exchange_dot_v2_dot_query__pb2.QueryDenomDecimalResponse.FromString,
                 _registered_method=True)
-        self.AuctionExchangeTransferDenomDecimals = channel.unary_unary(
-                '/injective.exchange.v2.Query/AuctionExchangeTransferDenomDecimals',
-                request_serializer=injective_dot_exchange_dot_v2_dot_query__pb2.QueryAuctionExchangeTransferDenomDecimalsRequest.SerializeToString,
-                response_deserializer=injective_dot_exchange_dot_v2_dot_query__pb2.QueryAuctionExchangeTransferDenomDecimalsResponse.FromString,
+        self.DenomDecimals = channel.unary_unary(
+                '/injective.exchange.v2.Query/DenomDecimals',
+                request_serializer=injective_dot_exchange_dot_v2_dot_query__pb2.QueryDenomDecimalsRequest.SerializeToString,
+                response_deserializer=injective_dot_exchange_dot_v2_dot_query__pb2.QueryDenomDecimalsResponse.FromString,
                 _registered_method=True)
         self.SpotMarkets = channel.unary_unary(
                 '/injective.exchange.v2.Query/SpotMarkets',
@@ -350,10 +351,40 @@ class QueryStub(object):
                 request_serializer=injective_dot_exchange_dot_v2_dot_query__pb2.QueryDenomMinNotionalsRequest.SerializeToString,
                 response_deserializer=injective_dot_exchange_dot_v2_dot_query__pb2.QueryDenomMinNotionalsResponse.FromString,
                 _registered_method=True)
-        self.OpenInterest = channel.unary_unary(
-                '/injective.exchange.v2.Query/OpenInterest',
-                request_serializer=injective_dot_exchange_dot_v2_dot_query__pb2.QueryOpenInterestRequest.SerializeToString,
-                response_deserializer=injective_dot_exchange_dot_v2_dot_query__pb2.QueryOpenInterestResponse.FromString,
+        self.SpotLeverageParams = channel.unary_unary(
+                '/injective.exchange.v2.Query/SpotLeverageParams',
+                request_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QuerySpotLeverageParamsRequest.SerializeToString,
+                response_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QuerySpotLeverageParamsResponse.FromString,
+                _registered_method=True)
+        self.SpotLeverageAccount = channel.unary_unary(
+                '/injective.exchange.v2.Query/SpotLeverageAccount',
+                request_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QuerySpotLeverageAccountRequest.SerializeToString,
+                response_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QuerySpotLeverageAccountResponse.FromString,
+                _registered_method=True)
+        self.LendingPool = channel.unary_unary(
+                '/injective.exchange.v2.Query/LendingPool',
+                request_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QueryLendingPoolRequest.SerializeToString,
+                response_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QueryLendingPoolResponse.FromString,
+                _registered_method=True)
+        self.AllLendingPools = channel.unary_unary(
+                '/injective.exchange.v2.Query/AllLendingPools',
+                request_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QueryAllLendingPoolsRequest.SerializeToString,
+                response_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QueryAllLendingPoolsResponse.FromString,
+                _registered_method=True)
+        self.SupplyRecord = channel.unary_unary(
+                '/injective.exchange.v2.Query/SupplyRecord',
+                request_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QuerySupplyRecordRequest.SerializeToString,
+                response_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QuerySupplyRecordResponse.FromString,
+                _registered_method=True)
+        self.RiskMetrics = channel.unary_unary(
+                '/injective.exchange.v2.Query/RiskMetrics',
+                request_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QueryRiskMetricsRequest.SerializeToString,
+                response_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QueryRiskMetricsResponse.FromString,
+                _registered_method=True)
+        self.LendingRateHistory = channel.unary_unary(
+                '/injective.exchange.v2.Query/LendingRateHistory',
+                request_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QueryLendingRateHistoryRequest.SerializeToString,
+                response_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QueryLendingRateHistoryResponse.FromString,
                 _registered_method=True)
 
 
@@ -429,14 +460,14 @@ class QueryServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
-    def AuctionExchangeTransferDenomDecimal(self, request, context):
+    def DenomDecimal(self, request, context):
         """Retrieves the denom decimals for a denom.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
-    def AuctionExchangeTransferDenomDecimals(self, request, context):
+    def DenomDecimals(self, request, context):
         """Retrieves the denom decimals for multiple denoms. Returns all denom
         decimals if unspecified.
         """
@@ -764,7 +795,7 @@ class QueryServicer(object):
         raise NotImplementedError('Method not implemented!')
 
     def BinaryOptionsMarkets(self, request, context):
-        """Retrieves all binary options markets
+        """Retrieves a spot market's orderbook by marketID
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -832,8 +863,45 @@ class QueryServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
-    def OpenInterest(self, request, context):
-        """Retrieves a market's open interest
+    def SpotLeverageParams(self, request, context):
+        """Spot Leverage Queries
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def SpotLeverageAccount(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def LendingPool(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def AllLendingPools(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def SupplyRecord(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def RiskMetrics(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def LendingRateHistory(self, request, context):
+        """LendingRateHistory 查询借贷利率历史（按小时）
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -892,15 +960,15 @@ def add_QueryServicer_to_server(servicer, server):
                     request_deserializer=injective_dot_exchange_dot_v2_dot_query__pb2.QueryAggregateMarketVolumesRequest.FromString,
                     response_serializer=injective_dot_exchange_dot_v2_dot_query__pb2.QueryAggregateMarketVolumesResponse.SerializeToString,
             ),
-            'AuctionExchangeTransferDenomDecimal': grpc.unary_unary_rpc_method_handler(
-                    servicer.AuctionExchangeTransferDenomDecimal,
-                    request_deserializer=injective_dot_exchange_dot_v2_dot_query__pb2.QueryAuctionExchangeTransferDenomDecimalRequest.FromString,
-                    response_serializer=injective_dot_exchange_dot_v2_dot_query__pb2.QueryAuctionExchangeTransferDenomDecimalResponse.SerializeToString,
+            'DenomDecimal': grpc.unary_unary_rpc_method_handler(
+                    servicer.DenomDecimal,
+                    request_deserializer=injective_dot_exchange_dot_v2_dot_query__pb2.QueryDenomDecimalRequest.FromString,
+                    response_serializer=injective_dot_exchange_dot_v2_dot_query__pb2.QueryDenomDecimalResponse.SerializeToString,
             ),
-            'AuctionExchangeTransferDenomDecimals': grpc.unary_unary_rpc_method_handler(
-                    servicer.AuctionExchangeTransferDenomDecimals,
-                    request_deserializer=injective_dot_exchange_dot_v2_dot_query__pb2.QueryAuctionExchangeTransferDenomDecimalsRequest.FromString,
-                    response_serializer=injective_dot_exchange_dot_v2_dot_query__pb2.QueryAuctionExchangeTransferDenomDecimalsResponse.SerializeToString,
+            'DenomDecimals': grpc.unary_unary_rpc_method_handler(
+                    servicer.DenomDecimals,
+                    request_deserializer=injective_dot_exchange_dot_v2_dot_query__pb2.QueryDenomDecimalsRequest.FromString,
+                    response_serializer=injective_dot_exchange_dot_v2_dot_query__pb2.QueryDenomDecimalsResponse.SerializeToString,
             ),
             'SpotMarkets': grpc.unary_unary_rpc_method_handler(
                     servicer.SpotMarkets,
@@ -1177,10 +1245,40 @@ def add_QueryServicer_to_server(servicer, server):
                     request_deserializer=injective_dot_exchange_dot_v2_dot_query__pb2.QueryDenomMinNotionalsRequest.FromString,
                     response_serializer=injective_dot_exchange_dot_v2_dot_query__pb2.QueryDenomMinNotionalsResponse.SerializeToString,
             ),
-            'OpenInterest': grpc.unary_unary_rpc_method_handler(
-                    servicer.OpenInterest,
-                    request_deserializer=injective_dot_exchange_dot_v2_dot_query__pb2.QueryOpenInterestRequest.FromString,
-                    response_serializer=injective_dot_exchange_dot_v2_dot_query__pb2.QueryOpenInterestResponse.SerializeToString,
+            'SpotLeverageParams': grpc.unary_unary_rpc_method_handler(
+                    servicer.SpotLeverageParams,
+                    request_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QuerySpotLeverageParamsRequest.FromString,
+                    response_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QuerySpotLeverageParamsResponse.SerializeToString,
+            ),
+            'SpotLeverageAccount': grpc.unary_unary_rpc_method_handler(
+                    servicer.SpotLeverageAccount,
+                    request_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QuerySpotLeverageAccountRequest.FromString,
+                    response_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QuerySpotLeverageAccountResponse.SerializeToString,
+            ),
+            'LendingPool': grpc.unary_unary_rpc_method_handler(
+                    servicer.LendingPool,
+                    request_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QueryLendingPoolRequest.FromString,
+                    response_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QueryLendingPoolResponse.SerializeToString,
+            ),
+            'AllLendingPools': grpc.unary_unary_rpc_method_handler(
+                    servicer.AllLendingPools,
+                    request_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QueryAllLendingPoolsRequest.FromString,
+                    response_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QueryAllLendingPoolsResponse.SerializeToString,
+            ),
+            'SupplyRecord': grpc.unary_unary_rpc_method_handler(
+                    servicer.SupplyRecord,
+                    request_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QuerySupplyRecordRequest.FromString,
+                    response_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QuerySupplyRecordResponse.SerializeToString,
+            ),
+            'RiskMetrics': grpc.unary_unary_rpc_method_handler(
+                    servicer.RiskMetrics,
+                    request_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QueryRiskMetricsRequest.FromString,
+                    response_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QueryRiskMetricsResponse.SerializeToString,
+            ),
+            'LendingRateHistory': grpc.unary_unary_rpc_method_handler(
+                    servicer.LendingRateHistory,
+                    request_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QueryLendingRateHistoryRequest.FromString,
+                    response_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QueryLendingRateHistoryResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -1465,7 +1563,7 @@ class Query(object):
             _registered_method=True)
 
     @staticmethod
-    def AuctionExchangeTransferDenomDecimal(request,
+    def DenomDecimal(request,
             target,
             options=(),
             channel_credentials=None,
@@ -1478,9 +1576,9 @@ class Query(object):
         return grpc.experimental.unary_unary(
             request,
             target,
-            '/injective.exchange.v2.Query/AuctionExchangeTransferDenomDecimal',
-            injective_dot_exchange_dot_v2_dot_query__pb2.QueryAuctionExchangeTransferDenomDecimalRequest.SerializeToString,
-            injective_dot_exchange_dot_v2_dot_query__pb2.QueryAuctionExchangeTransferDenomDecimalResponse.FromString,
+            '/injective.exchange.v2.Query/DenomDecimal',
+            injective_dot_exchange_dot_v2_dot_query__pb2.QueryDenomDecimalRequest.SerializeToString,
+            injective_dot_exchange_dot_v2_dot_query__pb2.QueryDenomDecimalResponse.FromString,
             options,
             channel_credentials,
             insecure,
@@ -1492,7 +1590,7 @@ class Query(object):
             _registered_method=True)
 
     @staticmethod
-    def AuctionExchangeTransferDenomDecimals(request,
+    def DenomDecimals(request,
             target,
             options=(),
             channel_credentials=None,
@@ -1505,9 +1603,9 @@ class Query(object):
         return grpc.experimental.unary_unary(
             request,
             target,
-            '/injective.exchange.v2.Query/AuctionExchangeTransferDenomDecimals',
-            injective_dot_exchange_dot_v2_dot_query__pb2.QueryAuctionExchangeTransferDenomDecimalsRequest.SerializeToString,
-            injective_dot_exchange_dot_v2_dot_query__pb2.QueryAuctionExchangeTransferDenomDecimalsResponse.FromString,
+            '/injective.exchange.v2.Query/DenomDecimals',
+            injective_dot_exchange_dot_v2_dot_query__pb2.QueryDenomDecimalsRequest.SerializeToString,
+            injective_dot_exchange_dot_v2_dot_query__pb2.QueryDenomDecimalsResponse.FromString,
             options,
             channel_credentials,
             insecure,
@@ -3004,7 +3102,7 @@ class Query(object):
             _registered_method=True)
 
     @staticmethod
-    def OpenInterest(request,
+    def SpotLeverageParams(request,
             target,
             options=(),
             channel_credentials=None,
@@ -3017,9 +3115,171 @@ class Query(object):
         return grpc.experimental.unary_unary(
             request,
             target,
-            '/injective.exchange.v2.Query/OpenInterest',
-            injective_dot_exchange_dot_v2_dot_query__pb2.QueryOpenInterestRequest.SerializeToString,
-            injective_dot_exchange_dot_v2_dot_query__pb2.QueryOpenInterestResponse.FromString,
+            '/injective.exchange.v2.Query/SpotLeverageParams',
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QuerySpotLeverageParamsRequest.SerializeToString,
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QuerySpotLeverageParamsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SpotLeverageAccount(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/injective.exchange.v2.Query/SpotLeverageAccount',
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QuerySpotLeverageAccountRequest.SerializeToString,
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QuerySpotLeverageAccountResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def LendingPool(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/injective.exchange.v2.Query/LendingPool',
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QueryLendingPoolRequest.SerializeToString,
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QueryLendingPoolResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def AllLendingPools(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/injective.exchange.v2.Query/AllLendingPools',
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QueryAllLendingPoolsRequest.SerializeToString,
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QueryAllLendingPoolsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SupplyRecord(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/injective.exchange.v2.Query/SupplyRecord',
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QuerySupplyRecordRequest.SerializeToString,
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QuerySupplyRecordResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def RiskMetrics(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/injective.exchange.v2.Query/RiskMetrics',
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QueryRiskMetricsRequest.SerializeToString,
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QueryRiskMetricsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def LendingRateHistory(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/injective.exchange.v2.Query/LendingRateHistory',
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QueryLendingRateHistoryRequest.SerializeToString,
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.QueryLendingRateHistoryResponse.FromString,
             options,
             channel_credentials,
             insecure,

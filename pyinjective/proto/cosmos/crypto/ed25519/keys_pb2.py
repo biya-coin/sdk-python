@@ -12,8 +12,8 @@ from google.protobuf.internal import builder as _builder
 _sym_db = _symbol_database.Default()
 
 
-from pyinjective.proto.amino import amino_pb2 as amino_dot_amino__pb2
-from pyinjective.proto.gogoproto import gogo_pb2 as gogoproto_dot_gogo__pb2
+from amino import amino_pb2 as amino_dot_amino__pb2
+from gogoproto import gogo_pb2 as gogoproto_dot_gogo__pb2
 
 
 DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n cosmos/crypto/ed25519/keys.proto\x12\x15\x63osmos.crypto.ed25519\x1a\x11\x61mino/amino.proto\x1a\x14gogoproto/gogo.proto\"i\n\x06PubKey\x12.\n\x03key\x18\x01 \x01(\x0c\x42\x1c\xfa\xde\x1f\x18\x63rypto/ed25519.PublicKeyR\x03key:/\x98\xa0\x1f\x00\x8a\xe7\xb0*\x18tendermint/PubKeyEd25519\x92\xe7\xb0*\tkey_field\"h\n\x07PrivKey\x12/\n\x03key\x18\x01 \x01(\x0c\x42\x1d\xfa\xde\x1f\x19\x63rypto/ed25519.PrivateKeyR\x03key:,\x8a\xe7\xb0*\x19tendermint/PrivKeyEd25519\x92\xe7\xb0*\tkey_fieldB\xce\x01\n\x19\x63om.cosmos.crypto.ed25519B\tKeysProtoP\x01Z0github.com/cosmos/cosmos-sdk/crypto/keys/ed25519\xa2\x02\x03\x43\x43\x45\xaa\x02\x15\x43osmos.Crypto.Ed25519\xca\x02\x15\x43osmos\\Crypto\\Ed25519\xe2\x02!Cosmos\\Crypto\\Ed25519\\GPBMetadata\xea\x02\x17\x43osmos::Crypto::Ed25519b\x06proto3')

@@ -2,8 +2,8 @@
 """Client and server classes corresponding to protobuf-defined services."""
 import grpc
 
-from pyinjective.proto.cometbft.rpc.grpc.v1beta1 import types_pb2 as cometbft_dot_rpc_dot_grpc_dot_v1beta1_dot_types__pb2
-from pyinjective.proto.cometbft.rpc.grpc.v1beta2 import types_pb2 as cometbft_dot_rpc_dot_grpc_dot_v1beta2_dot_types__pb2
+from cometbft.rpc.grpc.v1beta1 import types_pb2 as cometbft_dot_rpc_dot_grpc_dot_v1beta1_dot_types__pb2
+from cometbft.rpc.grpc.v1beta2 import types_pb2 as cometbft_dot_rpc_dot_grpc_dot_v1beta2_dot_types__pb2
 
 
 class BroadcastAPIStub(object):

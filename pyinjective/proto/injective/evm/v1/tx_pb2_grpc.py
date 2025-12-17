@@ -2,7 +2,7 @@
 """Client and server classes corresponding to protobuf-defined services."""
 import grpc
 
-from pyinjective.proto.injective.evm.v1 import tx_pb2 as injective_dot_evm_dot_v1_dot_tx__pb2
+from injective.evm.v1 import tx_pb2 as injective_dot_evm_dot_v1_dot_tx__pb2
 
 
 class MsgStub(object):

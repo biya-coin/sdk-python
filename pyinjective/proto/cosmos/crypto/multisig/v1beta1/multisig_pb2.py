@@ -12,7 +12,7 @@ from google.protobuf.internal import builder as _builder
 _sym_db = _symbol_database.Default()
 
 
-from pyinjective.proto.gogoproto import gogo_pb2 as gogoproto_dot_gogo__pb2
+from gogoproto import gogo_pb2 as gogoproto_dot_gogo__pb2
 
 
 DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n-cosmos/crypto/multisig/v1beta1/multisig.proto\x12\x1e\x63osmos.crypto.multisig.v1beta1\x1a\x14gogoproto/gogo.proto\"6\n\x0eMultiSignature\x12\x1e\n\nsignatures\x18\x01 \x03(\x0cR\nsignatures:\x04\xd0\xa1\x1f\x01\"Y\n\x0f\x43ompactBitArray\x12*\n\x11\x65xtra_bits_stored\x18\x01 \x01(\rR\x0f\x65xtraBitsStored\x12\x14\n\x05\x65lems\x18\x02 \x01(\x0cR\x05\x65lems:\x04\x98\xa0\x1f\x00\x42\xf9\x01\n\"com.cosmos.crypto.multisig.v1beta1B\rMultisigProtoP\x01Z)github.com/cosmos/cosmos-sdk/crypto/types\xa2\x02\x03\x43\x43M\xaa\x02\x1e\x43osmos.Crypto.Multisig.V1beta1\xca\x02\x1e\x43osmos\\Crypto\\Multisig\\V1beta1\xe2\x02*Cosmos\\Crypto\\Multisig\\V1beta1\\GPBMetadata\xea\x02!Cosmos::Crypto::Multisig::V1beta1b\x06proto3')

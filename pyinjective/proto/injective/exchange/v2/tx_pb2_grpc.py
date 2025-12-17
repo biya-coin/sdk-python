@@ -2,7 +2,8 @@
 """Client and server classes corresponding to protobuf-defined services."""
 import grpc
 
-from pyinjective.proto.injective.exchange.v2 import tx_pb2 as injective_dot_exchange_dot_v2_dot_tx__pb2
+from injective.exchange.v2 import spot_leverage_pb2 as injective_dot_exchange_dot_v2_dot_spot__leverage__pb2
+from injective.exchange.v2 import tx_pb2 as injective_dot_exchange_dot_v2_dot_tx__pb2
 
 
 class MsgStub(object):
@@ -145,11 +146,6 @@ class MsgStub(object):
                 request_serializer=injective_dot_exchange_dot_v2_dot_tx__pb2.MsgEmergencySettleMarket.SerializeToString,
                 response_deserializer=injective_dot_exchange_dot_v2_dot_tx__pb2.MsgEmergencySettleMarketResponse.FromString,
                 _registered_method=True)
-        self.OffsetPosition = channel.unary_unary(
-                '/injective.exchange.v2.Msg/OffsetPosition',
-                request_serializer=injective_dot_exchange_dot_v2_dot_tx__pb2.MsgOffsetPosition.SerializeToString,
-                response_deserializer=injective_dot_exchange_dot_v2_dot_tx__pb2.MsgOffsetPositionResponse.FromString,
-                _registered_method=True)
         self.IncreasePositionMargin = channel.unary_unary(
                 '/injective.exchange.v2.Msg/IncreasePositionMargin',
                 request_serializer=injective_dot_exchange_dot_v2_dot_tx__pb2.MsgIncreasePositionMargin.SerializeToString,
@@ -275,10 +271,55 @@ class MsgStub(object):
                 request_serializer=injective_dot_exchange_dot_v2_dot_tx__pb2.MsgAtomicMarketOrderFeeMultiplierSchedule.SerializeToString,
                 response_deserializer=injective_dot_exchange_dot_v2_dot_tx__pb2.MsgAtomicMarketOrderFeeMultiplierScheduleResponse.FromString,
                 _registered_method=True)
-        self.CancelPostOnlyMode = channel.unary_unary(
-                '/injective.exchange.v2.Msg/CancelPostOnlyMode',
-                request_serializer=injective_dot_exchange_dot_v2_dot_tx__pb2.MsgCancelPostOnlyMode.SerializeToString,
-                response_deserializer=injective_dot_exchange_dot_v2_dot_tx__pb2.MsgCancelPostOnlyModeResponse.FromString,
+        self.EnableSpotLeverage = channel.unary_unary(
+                '/injective.exchange.v2.Msg/EnableSpotLeverage',
+                request_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgEnableSpotLeverage.SerializeToString,
+                response_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgEnableSpotLeverageResponse.FromString,
+                _registered_method=True)
+        self.DisableSpotLeverage = channel.unary_unary(
+                '/injective.exchange.v2.Msg/DisableSpotLeverage',
+                request_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgDisableSpotLeverage.SerializeToString,
+                response_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgDisableSpotLeverageResponse.FromString,
+                _registered_method=True)
+        self.UpdateSpotLeverageParams = channel.unary_unary(
+                '/injective.exchange.v2.Msg/UpdateSpotLeverageParams',
+                request_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgUpdateSpotLeverageParams.SerializeToString,
+                response_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgUpdateSpotLeverageParamsResponse.FromString,
+                _registered_method=True)
+        self.SupplyToLendingPool = channel.unary_unary(
+                '/injective.exchange.v2.Msg/SupplyToLendingPool',
+                request_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgSupplyToLendingPool.SerializeToString,
+                response_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgSupplyToLendingPoolResponse.FromString,
+                _registered_method=True)
+        self.WithdrawFromLendingPool = channel.unary_unary(
+                '/injective.exchange.v2.Msg/WithdrawFromLendingPool',
+                request_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgWithdrawFromLendingPool.SerializeToString,
+                response_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgWithdrawFromLendingPoolResponse.FromString,
+                _registered_method=True)
+        self.CreateSpotLeverageLimitOrder = channel.unary_unary(
+                '/injective.exchange.v2.Msg/CreateSpotLeverageLimitOrder',
+                request_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgCreateSpotLeverageLimitOrder.SerializeToString,
+                response_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgCreateSpotLeverageLimitOrderResponse.FromString,
+                _registered_method=True)
+        self.CreateSpotLeverageMarketOrder = channel.unary_unary(
+                '/injective.exchange.v2.Msg/CreateSpotLeverageMarketOrder',
+                request_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgCreateSpotLeverageMarketOrder.SerializeToString,
+                response_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgCreateSpotLeverageMarketOrderResponse.FromString,
+                _registered_method=True)
+        self.CancelSpotLeverageOrder = channel.unary_unary(
+                '/injective.exchange.v2.Msg/CancelSpotLeverageOrder',
+                request_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgCancelSpotLeverageOrder.SerializeToString,
+                response_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgCancelSpotLeverageOrderResponse.FromString,
+                _registered_method=True)
+        self.BatchCreateSpotLeverageLimitOrders = channel.unary_unary(
+                '/injective.exchange.v2.Msg/BatchCreateSpotLeverageLimitOrders',
+                request_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgBatchCreateSpotLeverageLimitOrders.SerializeToString,
+                response_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgBatchCreateSpotLeverageLimitOrdersResponse.FromString,
+                _registered_method=True)
+        self.BatchCancelSpotLeverageOrders = channel.unary_unary(
+                '/injective.exchange.v2.Msg/BatchCancelSpotLeverageOrders',
+                request_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgBatchCancelSpotLeverageOrders.SerializeToString,
+                response_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgBatchCancelSpotLeverageOrdersResponse.FromString,
                 _registered_method=True)
 
 
@@ -487,13 +528,6 @@ class MsgServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
-    def OffsetPosition(self, request, context):
-        """OffsetPosition defines a method for offsetting a position
-        """
-        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
-        context.set_details('Method not implemented!')
-        raise NotImplementedError('Method not implemented!')
-
     def IncreasePositionMargin(self, request, context):
         """IncreasePositionMargin defines a method for increasing margin of a position
         """
@@ -652,7 +686,64 @@ class MsgServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
-    def CancelPostOnlyMode(self, request, context):
+    def EnableSpotLeverage(self, request, context):
+        """Spot Leverage - Basic Operations
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def DisableSpotLeverage(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def UpdateSpotLeverageParams(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def SupplyToLendingPool(self, request, context):
+        """Spot Leverage - Lending Pool Operations (for liquidity providers)
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def WithdrawFromLendingPool(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def CreateSpotLeverageLimitOrder(self, request, context):
+        """Spot Leverage - Trading Operations
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def CreateSpotLeverageMarketOrder(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def CancelSpotLeverageOrder(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def BatchCreateSpotLeverageLimitOrders(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def BatchCancelSpotLeverageOrders(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -791,11 +882,6 @@ def add_MsgServicer_to_server(servicer, server):
                     request_deserializer=injective_dot_exchange_dot_v2_dot_tx__pb2.MsgEmergencySettleMarket.FromString,
                     response_serializer=injective_dot_exchange_dot_v2_dot_tx__pb2.MsgEmergencySettleMarketResponse.SerializeToString,
             ),
-            'OffsetPosition': grpc.unary_unary_rpc_method_handler(
-                    servicer.OffsetPosition,
-                    request_deserializer=injective_dot_exchange_dot_v2_dot_tx__pb2.MsgOffsetPosition.FromString,
-                    response_serializer=injective_dot_exchange_dot_v2_dot_tx__pb2.MsgOffsetPositionResponse.SerializeToString,
-            ),
             'IncreasePositionMargin': grpc.unary_unary_rpc_method_handler(
                     servicer.IncreasePositionMargin,
                     request_deserializer=injective_dot_exchange_dot_v2_dot_tx__pb2.MsgIncreasePositionMargin.FromString,
@@ -921,10 +1007,55 @@ def add_MsgServicer_to_server(servicer, server):
                     request_deserializer=injective_dot_exchange_dot_v2_dot_tx__pb2.MsgAtomicMarketOrderFeeMultiplierSchedule.FromString,
                     response_serializer=injective_dot_exchange_dot_v2_dot_tx__pb2.MsgAtomicMarketOrderFeeMultiplierScheduleResponse.SerializeToString,
             ),
-            'CancelPostOnlyMode': grpc.unary_unary_rpc_method_handler(
-                    servicer.CancelPostOnlyMode,
-                    request_deserializer=injective_dot_exchange_dot_v2_dot_tx__pb2.MsgCancelPostOnlyMode.FromString,
-                    response_serializer=injective_dot_exchange_dot_v2_dot_tx__pb2.MsgCancelPostOnlyModeResponse.SerializeToString,
+            'EnableSpotLeverage': grpc.unary_unary_rpc_method_handler(
+                    servicer.EnableSpotLeverage,
+                    request_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgEnableSpotLeverage.FromString,
+                    response_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgEnableSpotLeverageResponse.SerializeToString,
+            ),
+            'DisableSpotLeverage': grpc.unary_unary_rpc_method_handler(
+                    servicer.DisableSpotLeverage,
+                    request_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgDisableSpotLeverage.FromString,
+                    response_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgDisableSpotLeverageResponse.SerializeToString,
+            ),
+            'UpdateSpotLeverageParams': grpc.unary_unary_rpc_method_handler(
+                    servicer.UpdateSpotLeverageParams,
+                    request_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgUpdateSpotLeverageParams.FromString,
+                    response_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgUpdateSpotLeverageParamsResponse.SerializeToString,
+            ),
+            'SupplyToLendingPool': grpc.unary_unary_rpc_method_handler(
+                    servicer.SupplyToLendingPool,
+                    request_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgSupplyToLendingPool.FromString,
+                    response_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgSupplyToLendingPoolResponse.SerializeToString,
+            ),
+            'WithdrawFromLendingPool': grpc.unary_unary_rpc_method_handler(
+                    servicer.WithdrawFromLendingPool,
+                    request_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgWithdrawFromLendingPool.FromString,
+                    response_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgWithdrawFromLendingPoolResponse.SerializeToString,
+            ),
+            'CreateSpotLeverageLimitOrder': grpc.unary_unary_rpc_method_handler(
+                    servicer.CreateSpotLeverageLimitOrder,
+                    request_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgCreateSpotLeverageLimitOrder.FromString,
+                    response_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgCreateSpotLeverageLimitOrderResponse.SerializeToString,
+            ),
+            'CreateSpotLeverageMarketOrder': grpc.unary_unary_rpc_method_handler(
+                    servicer.CreateSpotLeverageMarketOrder,
+                    request_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgCreateSpotLeverageMarketOrder.FromString,
+                    response_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgCreateSpotLeverageMarketOrderResponse.SerializeToString,
+            ),
+            'CancelSpotLeverageOrder': grpc.unary_unary_rpc_method_handler(
+                    servicer.CancelSpotLeverageOrder,
+                    request_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgCancelSpotLeverageOrder.FromString,
+                    response_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgCancelSpotLeverageOrderResponse.SerializeToString,
+            ),
+            'BatchCreateSpotLeverageLimitOrders': grpc.unary_unary_rpc_method_handler(
+                    servicer.BatchCreateSpotLeverageLimitOrders,
+                    request_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgBatchCreateSpotLeverageLimitOrders.FromString,
+                    response_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgBatchCreateSpotLeverageLimitOrdersResponse.SerializeToString,
+            ),
+            'BatchCancelSpotLeverageOrders': grpc.unary_unary_rpc_method_handler(
+                    servicer.BatchCancelSpotLeverageOrders,
+                    request_deserializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgBatchCancelSpotLeverageOrders.FromString,
+                    response_serializer=injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgBatchCancelSpotLeverageOrdersResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -1641,33 +1772,6 @@ class Msg(object):
             _registered_method=True)
 
     @staticmethod
-    def OffsetPosition(request,
-            target,
-            options=(),
-            channel_credentials=None,
-            call_credentials=None,
-            insecure=False,
-            compression=None,
-            wait_for_ready=None,
-            timeout=None,
-            metadata=None):
-        return grpc.experimental.unary_unary(
-            request,
-            target,
-            '/injective.exchange.v2.Msg/OffsetPosition',
-            injective_dot_exchange_dot_v2_dot_tx__pb2.MsgOffsetPosition.SerializeToString,
-            injective_dot_exchange_dot_v2_dot_tx__pb2.MsgOffsetPositionResponse.FromString,
-            options,
-            channel_credentials,
-            insecure,
-            call_credentials,
-            compression,
-            wait_for_ready,
-            timeout,
-            metadata,
-            _registered_method=True)
-
-    @staticmethod
     def IncreasePositionMargin(request,
             target,
             options=(),
@@ -2343,7 +2447,7 @@ class Msg(object):
             _registered_method=True)
 
     @staticmethod
-    def CancelPostOnlyMode(request,
+    def EnableSpotLeverage(request,
             target,
             options=(),
             channel_credentials=None,
@@ -2356,9 +2460,252 @@ class Msg(object):
         return grpc.experimental.unary_unary(
             request,
             target,
-            '/injective.exchange.v2.Msg/CancelPostOnlyMode',
-            injective_dot_exchange_dot_v2_dot_tx__pb2.MsgCancelPostOnlyMode.SerializeToString,
-            injective_dot_exchange_dot_v2_dot_tx__pb2.MsgCancelPostOnlyModeResponse.FromString,
+            '/injective.exchange.v2.Msg/EnableSpotLeverage',
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgEnableSpotLeverage.SerializeToString,
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgEnableSpotLeverageResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def DisableSpotLeverage(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/injective.exchange.v2.Msg/DisableSpotLeverage',
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgDisableSpotLeverage.SerializeToString,
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgDisableSpotLeverageResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def UpdateSpotLeverageParams(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/injective.exchange.v2.Msg/UpdateSpotLeverageParams',
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgUpdateSpotLeverageParams.SerializeToString,
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgUpdateSpotLeverageParamsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SupplyToLendingPool(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/injective.exchange.v2.Msg/SupplyToLendingPool',
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgSupplyToLendingPool.SerializeToString,
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgSupplyToLendingPoolResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def WithdrawFromLendingPool(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/injective.exchange.v2.Msg/WithdrawFromLendingPool',
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgWithdrawFromLendingPool.SerializeToString,
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgWithdrawFromLendingPoolResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def CreateSpotLeverageLimitOrder(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/injective.exchange.v2.Msg/CreateSpotLeverageLimitOrder',
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgCreateSpotLeverageLimitOrder.SerializeToString,
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgCreateSpotLeverageLimitOrderResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def CreateSpotLeverageMarketOrder(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/injective.exchange.v2.Msg/CreateSpotLeverageMarketOrder',
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgCreateSpotLeverageMarketOrder.SerializeToString,
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgCreateSpotLeverageMarketOrderResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def CancelSpotLeverageOrder(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/injective.exchange.v2.Msg/CancelSpotLeverageOrder',
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgCancelSpotLeverageOrder.SerializeToString,
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgCancelSpotLeverageOrderResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def BatchCreateSpotLeverageLimitOrders(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/injective.exchange.v2.Msg/BatchCreateSpotLeverageLimitOrders',
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgBatchCreateSpotLeverageLimitOrders.SerializeToString,
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgBatchCreateSpotLeverageLimitOrdersResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def BatchCancelSpotLeverageOrders(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/injective.exchange.v2.Msg/BatchCancelSpotLeverageOrders',
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgBatchCancelSpotLeverageOrders.SerializeToString,
+            injective_dot_exchange_dot_v2_dot_spot__leverage__pb2.MsgBatchCancelSpotLeverageOrdersResponse.FromString,
             options,
             channel_credentials,
             insecure,

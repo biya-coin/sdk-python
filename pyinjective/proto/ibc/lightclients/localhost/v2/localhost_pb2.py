@@ -12,8 +12,8 @@ from google.protobuf.internal import builder as _builder
 _sym_db = _symbol_database.Default()
 
 
-from pyinjective.proto.ibc.core.client.v1 import client_pb2 as ibc_dot_core_dot_client_dot_v1_dot_client__pb2
-from pyinjective.proto.gogoproto import gogo_pb2 as gogoproto_dot_gogo__pb2
+from ibc.core.client.v1 import client_pb2 as ibc_dot_core_dot_client_dot_v1_dot_client__pb2
+from gogoproto import gogo_pb2 as gogoproto_dot_gogo__pb2
 
 
 DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n-ibc/lightclients/localhost/v2/localhost.proto\x12\x1dibc.lightclients.localhost.v2\x1a\x1fibc/core/client/v1/client.proto\x1a\x14gogoproto/gogo.proto\"Z\n\x0b\x43lientState\x12\x45\n\rlatest_height\x18\x01 \x01(\x0b\x32\x1a.ibc.core.client.v1.HeightB\x04\xc8\xde\x1f\x00R\x0clatestHeight:\x04\x88\xa0\x1f\x00\x42\x94\x02\n!com.ibc.lightclients.localhost.v2B\x0eLocalhostProtoP\x01ZHgithub.com/cosmos/ibc-go/v8/modules/light-clients/09-localhost;localhost\xa2\x02\x03ILL\xaa\x02\x1dIbc.Lightclients.Localhost.V2\xca\x02\x1dIbc\\Lightclients\\Localhost\\V2\xe2\x02)Ibc\\Lightclients\\Localhost\\V2\\GPBMetadata\xea\x02 Ibc::Lightclients::Localhost::V2b\x06proto3')

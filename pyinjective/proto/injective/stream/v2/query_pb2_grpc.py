@@ -2,7 +2,7 @@
 """Client and server classes corresponding to protobuf-defined services."""
 import grpc
 
-from pyinjective.proto.injective.stream.v2 import query_pb2 as injective_dot_stream_dot_v2_dot_query__pb2
+from injective.stream.v2 import query_pb2 as injective_dot_stream_dot_v2_dot_query__pb2
 
 
 class StreamStub(object):

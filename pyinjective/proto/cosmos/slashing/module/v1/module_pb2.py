@@ -12,7 +12,7 @@ from google.protobuf.internal import builder as _builder
 _sym_db = _symbol_database.Default()
 
 
-from pyinjective.proto.cosmos.app.v1alpha1 import module_pb2 as cosmos_dot_app_dot_v1alpha1_dot_module__pb2
+from cosmos.app.v1alpha1 import module_pb2 as cosmos_dot_app_dot_v1alpha1_dot_module__pb2
 
 
 DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n&cosmos/slashing/module/v1/module.proto\x12\x19\x63osmos.slashing.module.v1\x1a cosmos/app/v1alpha1/module.proto\"W\n\x06Module\x12\x1c\n\tauthority\x18\x01 \x01(\tR\tauthority:/\xba\xc0\x96\xda\x01)\n\'github.com/cosmos/cosmos-sdk/x/slashingB\xb3\x01\n\x1d\x63om.cosmos.slashing.module.v1B\x0bModuleProtoP\x01\xa2\x02\x03\x43SM\xaa\x02\x19\x43osmos.Slashing.Module.V1\xca\x02\x19\x43osmos\\Slashing\\Module\\V1\xe2\x02%Cosmos\\Slashing\\Module\\V1\\GPBMetadata\xea\x02\x1c\x43osmos::Slashing::Module::V1b\x06proto3')
