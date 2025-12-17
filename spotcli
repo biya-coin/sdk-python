@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+# Thin launcher to keep命令短：./spotcli <subcommand>
+# 生成的 proto 使用顶级包名（如 cosmos.*），需确保本仓库及 proto 目录在 sys.path。
+# 这样可避免额外设置 PYTHONPATH。
+
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+PROTO = os.path.join(ROOT, "pyinjective", "proto")
+for p in (ROOT, PROTO):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
+from examples.chain_client.exchange.spot_leverage_cli import main  # noqa: E402
+
+if __name__ == "__main__":
+    main()

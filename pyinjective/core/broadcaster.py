@@ -76,7 +76,8 @@ class MsgBroadcasterWithPk:
         self._ofac_checker = OfacChecker()
 
         if self._ofac_checker.is_blacklisted(address=self._account_config.trading_injective_address):
-            raise Exception(f"Address {self._account_config.trading_injective_address} is in the OFAC list")
+            raise Exception(
+                f"Address {self._account_config.trading_injective_address} is in the OFAC list")
 
     @classmethod
     def new_using_simulation(
@@ -102,8 +103,10 @@ class MsgBroadcasterWithPk:
         """
         client = client or AsyncClientV2(network=network)
         composer = composer or ComposerV2(network=client.network.string())
-        account_config = StandardAccountBroadcasterConfig(private_key=private_key)
-        fee_calculator = SimulatedTransactionFeeCalculator(client=client, composer=composer, gas_price=gas_price)
+        account_config = StandardAccountBroadcasterConfig(
+            private_key=private_key)
+        fee_calculator = SimulatedTransactionFeeCalculator(
+            client=client, composer=composer, gas_price=gas_price)
         instance = cls(
             network=network,
             account_config=account_config,
@@ -163,7 +166,8 @@ class MsgBroadcasterWithPk:
         """
         client = client or AsyncClientV2(network=network)
         composer = composer or ComposerV2(network=client.network.string())
-        account_config = StandardAccountBroadcasterConfig(private_key=private_key)
+        account_config = StandardAccountBroadcasterConfig(
+            private_key=private_key)
         fee_calculator = MessageBasedTransactionFeeCalculator.new_using_gas_heuristics(
             client=client,
             composer=composer,
@@ -201,7 +205,8 @@ class MsgBroadcasterWithPk:
         """
         client = client or AsyncClientV2(network=network)
         composer = composer or ComposerV2(network=client.network.string())
-        account_config = StandardAccountBroadcasterConfig(private_key=private_key)
+        account_config = StandardAccountBroadcasterConfig(
+            private_key=private_key)
         fee_calculator = MessageBasedTransactionFeeCalculator.new_using_gas_estimation(
             client=client,
             composer=composer,
@@ -240,8 +245,10 @@ class MsgBroadcasterWithPk:
         """
         client = client or AsyncClientV2(network=network)
         composer = composer or ComposerV2(network=client.network.string())
-        account_config = GranteeAccountBroadcasterConfig(grantee_private_key=grantee_private_key, composer=composer)
-        fee_calculator = SimulatedTransactionFeeCalculator(client=client, composer=composer, gas_price=gas_price)
+        account_config = GranteeAccountBroadcasterConfig(
+            grantee_private_key=grantee_private_key, composer=composer)
+        fee_calculator = SimulatedTransactionFeeCalculator(
+            client=client, composer=composer, gas_price=gas_price)
         instance = cls(
             network=network,
             account_config=account_config,
@@ -306,7 +313,8 @@ class MsgBroadcasterWithPk:
         """
         client = client or AsyncClientV2(network=network)
         composer = composer or ComposerV2(network=client.network.string())
-        account_config = GranteeAccountBroadcasterConfig(grantee_private_key=grantee_private_key, composer=composer)
+        account_config = GranteeAccountBroadcasterConfig(
+            grantee_private_key=grantee_private_key, composer=composer)
         fee_calculator = MessageBasedTransactionFeeCalculator.new_using_gas_heuristics(
             client=client,
             composer=composer,
@@ -346,7 +354,8 @@ class MsgBroadcasterWithPk:
         """
         client = client or AsyncClientV2(network=network)
         composer = composer or ComposerV2(network=client.network.string())
-        account_config = GranteeAccountBroadcasterConfig(grantee_private_key=grantee_private_key, composer=composer)
+        account_config = GranteeAccountBroadcasterConfig(
+            grantee_private_key=grantee_private_key, composer=composer)
         fee_calculator = MessageBasedTransactionFeeCalculator.new_using_gas_estimation(
             client=client,
             composer=composer,
@@ -368,7 +377,8 @@ class MsgBroadcasterWithPk:
         if self._client.number == 0:
             await self._client.fetch_account(self._account_config.trading_injective_address)
 
-        messages_for_transaction = self._account_config.messages_prepared_for_transaction(messages=messages)
+        messages_for_transaction = self._account_config.messages_prepared_for_transaction(
+            messages=messages)
 
         transaction = Transaction()
         transaction.with_messages(*messages_for_transaction)
@@ -382,11 +392,15 @@ class MsgBroadcasterWithPk:
             public_key=self._account_config.trading_public_key,
         )
         transaction.with_memo("")
-        transaction.with_timeout_height(timeout_height=self._client.timeout_height)
+        transaction.with_timeout_height(
+            timeout_height=self._client.timeout_height)
 
-        sign_doc = transaction.get_sign_doc(self._account_config.trading_public_key)
-        sig = self._account_config.trading_private_key.sign(sign_doc.SerializeToString())
-        tx_raw_bytes = transaction.get_tx_data(sig, self._account_config.trading_public_key)
+        sign_doc = transaction.get_sign_doc(
+            self._account_config.trading_public_key)
+        sig = self._account_config.trading_private_key.sign(
+            sign_doc.SerializeToString())
+        tx_raw_bytes = transaction.get_tx_data(
+            sig, self._account_config.trading_public_key)
 
         # broadcast tx: send_tx_async_mode, send_tx_sync_mode
         transaction_result = await self._client.broadcast_tx_sync_mode(tx_raw_bytes)
@@ -464,7 +478,10 @@ class SimulatedTransactionFeeCalculator(TransactionFeeCalculator):
         self._client = client
         self._composer = composer
         self._gas_price = gas_price or self.DEFAULT_GAS_PRICE
-        self._gas_limit_adjustment_multiplier = gas_limit_adjustment_multiplier or Decimal("1.3")
+        # 默认多预留一些 gas，避免主网实际消耗略高于模拟结果导致 OOG
+        # 之前为 1.3，在部分场景下已不够，这里提升到 1.6
+        self._gas_limit_adjustment_multiplier = gas_limit_adjustment_multiplier or Decimal(
+            "1.6")
 
     async def configure_gas_fee_for_transaction(
         self,
@@ -482,7 +499,8 @@ class SimulatedTransactionFeeCalculator(TransactionFeeCalculator):
         except RpcError as ex:
             raise RuntimeError(f"Transaction simulation error: {ex}")
 
-        gas_limit = math.ceil(Decimal(str(sim_res["gasInfo"]["gasUsed"])) * self._gas_limit_adjustment_multiplier)
+        gas_limit = math.ceil(Decimal(
+            str(sim_res["gasInfo"]["gasUsed"])) * self._gas_limit_adjustment_multiplier)
 
         fee = [
             self._composer.coin(
@@ -534,7 +552,8 @@ class MessageBasedTransactionFeeCalculator(TransactionFeeCalculator):
         private_key: PrivateKey,
         public_key: PublicKey,
     ):
-        messages_gas_limit = math.ceil(self._calculate_gas_limit(messages=transaction.msgs))
+        messages_gas_limit = math.ceil(
+            self._calculate_gas_limit(messages=transaction.msgs))
         transaction_gas_limit = messages_gas_limit + self.TRANSACTION_ANTE_GAS_LIMIT
 
         fee = [
